@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escape the Form — KPS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="addons.css" />
+</head>
+<body>
+  <main id="page">
+    <nav class="site-bar" aria-label="Navigation du portail">
+      <span class="site-brand">🐧 KPS · Portail ESIEA</span>
+      <span class="site-crumb">Accueil / Nuit de l'Info / Inscription (Étape 1/404)</span>
+      <span class="site-badge">🔒 SSL (Presque) <span id="sudo-egg" title="Root?">π</span></span>
+    </nav>
+
+    <form id="world" novalidate>
+      <div id="snow-layer" aria-hidden="true"></div>
+
+      <div id="pingu" aria-label="Pingu">
+        <div id="pingu-visual">
+          <img
+            id="pingu-img"
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'><ellipse cx='32' cy='40' rx='22' ry='28' fill='%231e293b'/><ellipse cx='32' cy='44' rx='14' ry='20' fill='%23f8fafc'/><circle cx='24' cy='24' r='4' fill='%23f8fafc'/><circle cx='40' cy='24' r='4' fill='%23f8fafc'/><circle cx='25' cy='24' r='2' fill='%230f172a'/><circle cx='41' cy='24' r='2' fill='%230f172a'/><polygon points='26,30 38,30 32,37' fill='%23f59e0b'/><ellipse cx='22' cy='67' rx='7' ry='4' fill='%23f59e0b'/><ellipse cx='42' cy='67' rx='7' ry='4' fill='%23f59e0b'/></svg>"
+            alt="Pingu"
+          />
+          <span class="pingu-blink" aria-hidden="true"></span>
+          <span id="pingu-panic" aria-hidden="true">😱</span>
+        </div>
+      </div>
+
+      <header class="hud">
+        <div>
+          <h1>Formulaire d'Inscription KPS</h1>
+          <p id="story-toast" class="controls-hint">← → / ZQSD / WASD : Bouger · Espace : Sauter · Échap : Recommencer</p>
+        </div>
+        <div class="hud-stats">
+          <span id="hud-hp">❤️ 3</span>
+          <span id="hud-fields">📋 0/2</span>
+          <span id="hud-time">⏱ 0.0s</span>
+          <button type="button" id="theme-btn">🌙 Dark (T)</button>
+          <button type="button" id="mute-btn" title="Couper/Activer le son (M)">🔊</button>
+          <button type="button" id="restart-btn">Restart (Échap)</button>
+        </div>
+      </header>
+
+      <section class="tier tier-top">
+        <div class="field-card" data-solid>
+          <label for="in-email">Email KPS *</label>
+          <input id="in-email" type="email" required placeholder="Écris ou attrape 📧" />
+        </div>
+
+        <div class="field-card" data-solid>
+          <label for="in-pass">Mot de passe (6+ car.) *</label>
+          <input id="in-pass" type="text" required minlength="6" placeholder="Écris ou attrape 🔑" />
+        </div>
+
+        <div id="pw-gate" class="gate-wall" data-solid title="Valide les 2 champs pour ouvrir">
+          🔒 Requis
+        </div>
+
+        <button type="submit" id="exit-btn" data-solid disabled>
+          Submit →
+        </button>
+      </section>
+
+      <section class="tier tier-mid-high">
+        <p class="ice-surface" data-solid data-ice>❄️ Verglas CSS</p>
+        <a id="tp-exit" href="#world" class="tp-link" tabindex="-1">🌐 Sortie &lt;a&gt;</a>
+        <div class="step-center" data-solid>
+          <label>Captcha Pingouin</label>
+          <span class="token" data-token="in-pass" data-value="P1ngu!42">🔑 P1ngu!42</span>
+          <a href="#404" class="tp-link link-404" data-enter-404 tabindex="-1">🕳️ /404</a>
+        </div>
+        <div class="crumble-plat" data-solid data-crumble>🍪 Cookie fragile</div>
+        <span class="dark-plat" data-solid data-dark-only>🌙 Pont Ombre</span>
+      </section>
+
+      <section class="tier tier-mid">
+        <fieldset class="fieldset-left" data-solid>
+          <legend>Identité (Banquise)</legend>
+          <span class="token" data-token="in-email" data-value="pingu@kps.fr">📧 pingu@kps.fr</span>
+          <a href="#tp-exit" class="tp-link" data-tp="tp-exit" tabindex="-1">🔗 TP Haut</a>
+        </fieldset>
+
+        <div class="light-plat" data-solid data-light-only>☀️ Nuage Clair</div>
+
+        <div class="slider-zone">
+          <output id="slider-plat" data-solid>50%</output>
+          <input id="slider-range" type="range" min="0" max="100" value="50" tabindex="-1" />
+          <small class="error hazard" data-hazard>⚠ Erreur 418 : Banquise</small>
+        </div>
+
+        <details id="access-details" class="dropdown-stairs">
+          <summary data-solid>📂 Accès : PinguRoot</summary>
+          <ul>
+            <li data-open-solid>2. Admin Café (∞)</li>
+            <li data-open-solid>1. Stagiaire DOM</li>
+          </ul>
+        </details>
+      </section>
+
+      <footer class="tier tier-bottom">
+        <div class="floor-pad left" data-solid>
+          <span>Départ</span>
+          <label class="switch-label" data-switch="bridge-1">
+            <input type="checkbox" tabindex="-1" />
+            Pont
+          </label>
+          <input type="text" class="push-block" data-solid data-push value="📦 Bloc" readonly tabindex="-1" />
+        </div>
+
+        <div class="bridge-gap">
+          <span class="dark-plat" data-solid data-dark-only>🕶️ Raccourci Dark CSS</span>
+          <div class="checkboxes">
+            <input type="checkbox" class="cb-step" data-bridge="bridge-1" tabindex="-1" />
+            <input type="checkbox" class="cb-step" data-bridge="bridge-1" tabindex="-1" />
+            <input type="checkbox" class="cb-step" data-bridge="bridge-1" tabindex="-1" />
+          </div>
+          <small class="error hazard" data-hazard>⚠ Champ obligatoire (3h du mat)</small>
+        </div>
+
+        <div class="floor-pad right" data-solid>
+          <span>Zone Dropdown →</span>
+          <button type="button" class="spring-btn" data-solid data-spring tabindex="-1">🚀 Boost</button>
+        </div>
+      </footer>
+
+      <div id="root-portal" class="root-portal" data-solid data-root-goal>
+        👑 SUDO ROOT EXIT (Ending Secret)
+      </div>
+
+      <div id="banner-404" class="zone-404" data-solid data-exit-404>
+        🚫 HTTP 404 NOT FOUND — Touche ce bloc pour <strong>301 Redirect (+1 ❤️)</strong>
+      </div>
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <h2 id="overlay-title">Alerte Kernel Panic !</h2>
+          <p id="overlay-msg">
+            Pingu est coincé dans le formulaire ESIEA ! <strong>Ne tape rien au clavier</strong> :
+            marche sur <strong>Pont</strong>, saute toucher <strong>📂 Accès</strong>, prends le slider
+            <strong>%</strong>, attrape les badges <strong>📧</strong> et <strong>🔑</strong>, puis touche <strong>Submit →</strong> !
+          </p>
+          <p class="overlay-controls">
+            <strong>Contrôles :</strong> ← → / ZQSD / WASD · Espace : Sauter · Échap : Recommencer
+          </p>
+          <button type="button" id="overlay-btn">Sauver Pingu (Espace)</button>
+        </div>
+      </div>
+    </form>
+
+    <footer id="kps-console" aria-live="polite">
+      [kps@esiea ~]$ init pingu.exe --mode=panique
+    </footer>
+
+    <div id="controls-bar">
+      ← → / ZQSD / WASD : Bouger · Espace : Sauter · T : Mode Dark · M : Son · Échap : Recommencer
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+  <script src="addons.js"></script>
+</body>
+</html>
